@@ -33,6 +33,8 @@ static void print_time(void)
 	off = strftime(buf, bufsize, "%Y-%m-%dT%H:%M:%S", local);		/* same as "%Y-%m-%dT%H:%M:%S"  */
 #ifdef CLOCK_REALTIME
 	off += snprintf(buf+off, bufsize-off, ".%03ld", tp.tv_nsec/1000000);
+#else
+	off += snprintf(buf+off, bufsize-off, "");
 #endif
 #ifdef _WIN32
 	snprintf(buf+off, bufsize-off, "%s", "");
@@ -44,6 +46,8 @@ static void print_time(void)
 		labs(local->tm_gmtoff)/3600,
 		labs(local->tm_gmtoff)%3600/60
 	);
+#else
+	snprintf(buf+off, bufsize-off, "");
 #endif
 #endif
 
