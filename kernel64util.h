@@ -17,8 +17,14 @@ size_t k64stack_used(const struct proc64 *p);
 int k64stack_band_check(const struct proc64 *p);
 int k64stack_sanity_check(const struct proc64 *p);
 
+#if defined(__STDC__) && ( !defined(__STDC_VERSION__) || ( defined(__STDC_VERSION__) && (__STDC_VERSION__ == 199409L) ) )
+/* no long long (64 bit variable) in this version of C */
+typedef uint32_t k64stack_guard;
+#define	STACK_GUARD_NUMBER	0x4b333253		/* "K32S" as hex (32 bits for number i.e. uint64_t) */
+#else
 typedef uint64_t k64stack_guard;
 #define	STACK_GUARD_NUMBER	0x4b3634535441434b	/* "K64STACK" as hex (64 bits for number i.e. uint64_t) */
+#endif
 
 #define STACK_MIN_SIZE	(8*1024)			/* don't allow stack to be smaller than this many bytes */
 

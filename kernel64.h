@@ -22,7 +22,15 @@ typedef enum {
 	P_ZOMBIE	= 'Z'	/* proc dead/zombie */
 } proc64state;
 
+#if defined(__STDC__) && ( !defined(__STDC_VERSION__) || ( defined(__STDC_VERSION__) && (__STDC_VERSION__ == 199409L) ) )
+/* no long long (64 bit variable) in this version of C */
+typedef uint32_t proc64magic;
+#define	PROC_MAGIC_NUMBER	0x70726f63 		/* "proc" as hex (32 bits for number i.e. uint32_t) */
+#else
 typedef uint64_t proc64magic;
+#define	PROC_MAGIC_NUMBER	0x5f70726f6336345f 	/* "_proc64_" as hex (64 bits for number i.e. uint64_t) */
+#endif
+
 typedef uint16_t proc64pri;
 typedef unsigned int proc64pid;
 
@@ -73,8 +81,6 @@ int k64stack_overflowed(const struct proc64 *p);
 void k64_switch_to_stack(void *stack_base, size_t stack_size, void (*entry)(const void *), const void *arg);	/* process stack switch primitive (implemented per-arch in assembly) */
 
 void k64print_ps(void);
-
-#define	PROC_MAGIC_NUMBER	0x5f70726f6336345f 	/* "_proc64_" as hex (64 bits for number i.e. uint64_t) */
 
 #endif	/* KERNEL64_WORD_BITS */
 #endif	/* _KERNEL64_H */
