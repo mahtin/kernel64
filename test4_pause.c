@@ -26,7 +26,7 @@ static void print_time(void)
 	clock_gettime(CLOCK_REALTIME, &tp);
 	local = localtime(&tp.tv_sec);
 #else
-	time_t raw_time;
+	time_t raw_time = 0;
 	local = localtime(&raw_time);
 #endif
 
