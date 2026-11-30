@@ -68,10 +68,11 @@ void k64stack_alloc(struct proc64 *p, size_t stack_size)
 		return;
 	}
 #else
-#if defined(MAP_ANON) || defined(MAP_ANONYNOUS)
+#if defined(MAP_ANON) || defined(MAP_ANONYMOUS)
+	/* setting fd=-1 and offset=0 for portable anonymous mappings */
 	stack_real_base = mmap(NULL, stack_real_size, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
 #else
-	/* mmap of /dev/zero does not work on MacOS - which is fine because MAP_ANON is defined */
+	/* mmap of /dev/zero does not work on MacOS - which is fine because MAP_ANON is defined above */
 	{
 		int fd = open("/dev/zero", O_RDWR);
 		if (fd < 0) {
@@ -79,10 +80,11 @@ void k64stack_alloc(struct proc64 *p, size_t stack_size)
 			fflush(stderr);
 			return;
 		}
+		/* setting fd to /dev/zero and offset is still 0 */
 		stack_real_base = mmap(NULL, stack_real_size, PROT_READ|PROT_WRITE, MAP_PRIVATE, fd, 0);
 		close(fd);
 	}
-#endif /* MAP_ANONYNOUS */
+#endif /* MAP_ANONYMOUS */
 	if (stack_real_base == MAP_FAILED) {
 		fprintf(stderr, "k64stack_alloc(): mmap() failed, error=%d\n", errno);
 		fflush(stderr);
