@@ -558,7 +558,6 @@ struct proc64 *k64pid_to_proc(const proc64pid pid)
 		assert(p != NULL && p->magic == PROC_MAGIC_NUMBER);
 		if (pid == p->pid)
 			return p;
-		p = p->next;
 	}
 	return NULL;
 }
