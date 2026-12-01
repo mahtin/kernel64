@@ -31,7 +31,7 @@ typedef uint64_t proc64magic;
 #define	PROC_MAGIC_NUMBER	0x5f70726f6336345f 	/* "_proc64_" as hex (64 bits for number i.e. uint64_t) */
 #endif
 
-typedef uint16_t proc64pri;
+typedef uint8_t proc64pri;
 typedef unsigned int proc64pid;
 
 #include <setjmp.h>
