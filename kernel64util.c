@@ -162,7 +162,7 @@ int k64stack_band_check(const struct proc64 *p)
 	size_t ii, band = STACK_GUARD_BAND_SIZE/sizeof(k64stack_guard);	/* Check a small band at the bottom (near guard page) or one page */
 
 	if (band > p->stack_size)
-		band = p->stack_size;
+		band = p->stack_size/sizeof(k64stack_guard);
 
 	bottom = (const k64stack_guard *)p->stack_base;
 
