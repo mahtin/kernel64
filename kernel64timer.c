@@ -38,7 +38,7 @@ static struct itimerval timer;
  * I've set a calendar reminder to change this it around 250  million years.
  * size_t is (on 32 bit machines) much smaller and we are looking at 49.7 days for overflow. TODO This is a real issue.
  */
-static size_t time_msec_since_start = 0;	/* in msecs - jumps by 1000 / TICKS_PER_SECOND msecs - time is modeled as monotonically increasing (always moving forward) */
+volatile static size_t time_msec_since_start = 0;	/* in msecs - jumps by 1000 / TICKS_PER_SECOND msecs - time is modeled as monotonically increasing (always moving forward) */
 static size_t time_msec_last_sleep = 0;		/* in msecs */
 
 static void k64timer_set_msecs(size_t msecs);
@@ -50,6 +50,7 @@ static void k64timer_handler(int signum) {
 
 	(void)signum;
 #endif
+	/* no atomic protection - which is perfectly a-ok in our use-case */
 	time_msec_since_start += time_msec_last_sleep;
 
 	if (time_msec_since_start < time_msec_last_sleep) {
