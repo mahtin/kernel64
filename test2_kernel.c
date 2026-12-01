@@ -1,5 +1,5 @@
 /*
- * test_kernel.c - simple kernel64 scheduler test harness
+ * test2_kernel.c - simple kernel64 scheduler test harness
  */
 
 #include <stdio.h>
@@ -64,7 +64,7 @@ static void test_proc_stack(const void *arg)
 	k64exit();
 }
 
-static void test_kernel(void)
+static void test2_kernel(void)
 {
 	struct _a argA, argB, argC;
 	const size_t stack_size = 8 * 1024;		/* one day we work out what size is really needed */
@@ -115,6 +115,6 @@ static void test_kernel(void)
 
 int main(void)
 {
-	test_kernel();
+	test2_kernel();
 	exit(0);
 }

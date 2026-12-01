@@ -71,7 +71,7 @@ static void do_resume(const void *arg)
 	k64exit();
 }
 
-static void test6_renice(void)
+static void test7_renice(void)
 {
 	int ii;
 	struct proc64 *p;
@@ -105,6 +105,6 @@ static void test6_renice(void)
 
 int main(void)
 {
-	test6_renice();
+	test7_renice();
 	exit(0);
 }
