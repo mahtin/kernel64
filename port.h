@@ -34,4 +34,9 @@
 #define	KERNEL64_WORD_BITS	32
 #endif
 
+#ifndef KERNEL64_WORD_BITS
+/* flag failure here ... which should not happen on a modern-day newer machine */
+#error kernel64 is built for 32bit/64bit based systems only
+#endif
+
 #endif	/* _PORT_H */
