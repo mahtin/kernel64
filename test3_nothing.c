@@ -30,10 +30,10 @@ static void print_time(void)
 #ifdef CLOCK_REALTIME
 	off += snprintf(buf+off, bufsize-off, ".%03ld", tp.tv_nsec/1000000);
 #else
-	off += snprintf(buf+off, bufsize-off, "");
+	/* no milliseconds to print */
 #endif
 #ifdef _WIN32
-	snprintf(buf+off, bufsize-off, "%s", "");
+	/* no timezone to print */
 #else
 #ifdef CLOCK_REALTIME
 	snprintf(buf+off, bufsize-off,
@@ -43,7 +43,7 @@ static void print_time(void)
 		labs(local->tm_gmtoff)%3600/60
 	);
 #else
-	snprintf(buf+off, bufsize-off, "");
+	/* no timezone to print */
 #endif
 #endif
 
