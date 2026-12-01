@@ -52,6 +52,11 @@ static void k64timer_handler(int signum) {
 #endif
 	time_msec_since_start += time_msec_last_sleep;
 
+	if (time_msec_since_start < time_msec_last_sleep) {
+		/* we have an overflow! (which is possible on 32bit processor after 49.7 days) */
+		abort();
+	}
+
 	if (timer_callback)
 		timer_callback(time_msec_last_sleep);
 
