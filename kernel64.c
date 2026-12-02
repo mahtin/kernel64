@@ -372,8 +372,14 @@ void k64schedule(void)
 			} else {
 				if (p_highest == NULL)
 					p_highest = p;
-				if (p->priority < p_highest->priority)
-					p_highest = p;
+				if (p->priority < p_highest->priority) {
+					if (p == curproc) {
+						/* try not to choose the current proc */
+						/* but what if we are the only proc? */
+					} else {
+						p_highest = p;
+					}
+				}
 			}
 		}
 		/* loop back to the first process if needed */
