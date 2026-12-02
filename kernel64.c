@@ -84,6 +84,7 @@ static void k64idle_process(const void *arg)
 
 		if (k64process_count(0) <= 1) {
 			/* all processes exited (except idle) - so exit the idle process and end everything */
+			/* this assumes that k64schedule() will cleanup after it finds no idle process */
 			k64exit();
 		}
 
@@ -335,7 +336,7 @@ static void k64delay_check(struct proc64 *p)
 	}
 }
 
-/* Schedule - Simple round-robin scheduler - with priority checking */
+/* Schedule - Simple round-robin scheduler - with priority checking - known to be O(n) complexity */
 void k64schedule(void)
 {
 	struct proc64 *p, *p_start, *p_highest, *p_idle;
@@ -396,6 +397,7 @@ void k64schedule(void)
 
 	if (p == NULL) {
 		/* no processes is able to run - we have nothing to schedule anymore */
+		/* this happens when idle process exits - which means no processes left */
 		if (debug_flag) {
 			fprintf(stderr, "k64schedule(): no more processes - EXITING CLEANLY\n");
 			fflush(stderr);
@@ -403,6 +405,7 @@ void k64schedule(void)
 		/* clean up timers */
 		k64timer_stop();
 		/* we cleanly exit becuase this only happens when someone destroyed the idle process */
+		/* this is the ONLY exit point for the whole code - except assert's and abort's */
 		exit(0);
 	}
 
