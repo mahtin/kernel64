@@ -122,3 +122,29 @@ jobs:
             -ex "thread apply all bt" \
             ./test6_renice.exe
       timeout-minutes: 3
+
+
+    - name: gdb test7_suspend.exe
+      continue-on-error: true
+      run: |
+        gdb -batch \
+            -ex "run" \
+            -ex "thread apply all bt" \
+            ./test7_suspend.exe
+      timeout-minutes: 3
+
+    - name: gdb test8_priority.exe
+      run: |
+        gdb -batch \
+            -ex "run" \
+            -ex "thread apply all bt" \
+            ./test8_priority.exe
+      timeout-minutes: 3
+
+    - name: gdb test9_processes.exe
+      run: |
+        gdb -batch \
+            -ex "run" \
+            -ex "thread apply all bt" \
+            ./test9_processes.exe
+      timeout-minutes: 3

@@ -53,4 +53,6 @@ jobs:
               ./test4_pause
               ./test5_delay 
               ./test6_renice
-
+              ./test7_suspend
+              ./test8_priority
+              ./test9_processes

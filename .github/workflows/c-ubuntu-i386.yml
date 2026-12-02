@@ -68,3 +68,12 @@ jobs:
 
     - name: test6_renice
       run: ./test6_renice
+
+    - name: test7_suspend
+      run: ./test7_suspend
+
+    - name: test8_priority
+      run: ./test8_priority
+
+    - name: test9_processes
+      run: ./test9_processes
