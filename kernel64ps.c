@@ -63,7 +63,7 @@ static char **k64ps(void)
 	for (p=proclist;p!=NULL;p=p->next) {
 		assert(p->magic == PROC_MAGIC_NUMBER);
 		ii++;
-		if (p->stack_base)
+		if (p->state != P_ZOMBIE && p->stack_base)
 			snprintf(buf, 1024, format_entry1,
 				p->pid,
 				p == curproc? '*':' ',
