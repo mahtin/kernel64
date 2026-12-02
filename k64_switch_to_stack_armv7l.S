@@ -7,9 +7,24 @@
  * r3 = arg
  */
 
+#if 0
 /*
  * One thing to think about: this preserves r4 per the ARM EABI,
  * but it restores r4 from the new stack, not the old stack.
+ */
+#endif
+
+/*
+ * ARM EABI
+ *
+ * r0 = stack_base
+ * r1 = stack_size
+ * r2 = entry
+ * r3 = arg
+ *
+ * ARM uses LR as the return-address register.
+ * The return address is not stored on the stack by the caller. Therefore this implementation may switch to a process stack, call entry(arg), and return directly via LR.
+ * Unlike x86 implementations there is no requirement to save and restore the original kernel stack before returning.
  */
 
 	.syntax	unified
@@ -21,8 +36,10 @@
 	.type	k64_switch_to_stack, %function
 
 k64_switch_to_stack:
+#if 0
 	/* preserve ABI-required callee-saved register */
 	push	{r4}
+#endif
 	/* save caller's LR i.e. return address */
 	mov	r4, lr
 	/* compute top of new stack, 16-byte aligned */
@@ -34,8 +51,10 @@ k64_switch_to_stack:
 	blx	r2				/* call entry(arg) on new stack */
 	/* restore caller's LR i.e. return address */
 	mov	lr, r4
+#if 0
 	/* restore callee-saved register */
 	pop	{r4}
+#endif
 	/* return to caller */
 	bx	lr
 

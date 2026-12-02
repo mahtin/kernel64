@@ -10,6 +10,13 @@
  * rcx = arg
  */
 
+/*
+ * System V AMD64 ABI:
+ *
+ * RBX is callee-saved and therefore must not be used as a temporary register without preservation.(We don't use RBX anymore.
+ * R11 is caller-saved and is therefore used to hold the original kernel stack pointer while execution occurs on the process stack.
+ */
+
 	.text
 	.globl	k64_switch_to_stack
 	.globl	_k64_switch_to_stack
@@ -24,7 +31,7 @@ _k64_switch_to_stack:
 	/* pop original return address from old stack */
 	popq	%rax				/* RAX = return address */
 	/* Save original kernel stack pointer */
-	movq	%rsp, %rbx			/* RBX = old_sp */
+	movq	%rsp, %r11			/* r11 = old_sp */
 	/* Compute new stack top in a scratch register (r8), keep rdx = entry */
 	movq	%rdi, %r8
 	addq	%rsi, %r8
@@ -32,7 +39,7 @@ _k64_switch_to_stack:
 	andq	$~0xf, %r8			/* Align to 16 bytes */
 	movq	%r8, %rsp			/* Switch stack */
 	/* Save old_sp and original RA on the process stack */
-	pushq	%rbx				/* [old_sp] */
+	pushq	%r11				/* [old_sp] */
 	pushq	%rax				/* [RA_bootstrap] */
 	/* Call entry(arg) on process stack */
 	movq	%rcx, %rdi			/* arg → rdi */
