@@ -19,7 +19,7 @@ static void do_process(const void *arg)
 	const int n_times = (int)(intptr_t)arg;
 
 	for (ii=0;ii<n_times;ii++) {
-		// k64yield();
+		/* just stop for a bit to let everyone else get some processor time */
 		k64pause();
 	}
 	if (k64process_count(0) <= 2) {
