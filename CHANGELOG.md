@@ -1,5 +1,50 @@
 # Change Log
 
+ - 2026-12-15 09:37:50 -0800 [c8c5076](../../commit/c8c5076bb4159f5802819b2ebf0ff348e631046d) added a version number to code, add git tags
+ - 2026-12-02 20:35:21 +0000 [de895e4](../../commit/de895e43765f3e44e12d13523b168a6ce804205a) static volatile vs volatile static - duh!
+ - 2026-12-02 18:11:43 +0000 [681d6d3](../../commit/681d6d33313e8e0013be95e073641ab63daf5b13) added test[6789]* to all workflows
+ - 2026-12-02 18:05:10 +0000 [ee9ff26](../../commit/ee9ff2664358f2fbcdea9c9e37bb19c5a0a57c05) added test8_priority test9_processes
+ - 2026-12-02 18:03:58 +0000 [1b95668](../../commit/1b956685f315c8a55cb54e24464db8326ef5d25e) remove comment
+ - 2026-12-02 18:00:56 +0000 [52774d4](../../commit/52774d4c1f295021bc28d07fe769e53e6240d129) testing tons of processes at once - O(n) time
+ - 2026-12-02 18:00:14 +0000 [8261bf9](../../commit/8261bf9a7b65eb761d30c3d2279be494bb078915) dont show any stack numbers if the process is a zombie
+ - 2026-12-02 14:21:57 +0000 [01c3259](../../commit/01c32590942db59a7f5c9ca57a55a6c997966b62) handle priority in the scheduler correctly
+ - 2026-12-02 14:21:05 +0000 [e90264d](../../commit/e90264d95eee72ad7e669bd23bd3c0d7d93228ed) testing the priority values and scheduler
+ - 2026-12-02 13:09:47 +0000 [50873e4](../../commit/50873e4d9f920dd979b6a9e893a8fbd8533c07c2) lots of changes to register savings and stack push/pop of registers
+ - 2026-12-02 12:59:33 +0000 [3c7ca05](../../commit/3c7ca05a22d36b81861371b608e172b618527efb) add comments to explain the exit path from idle process
+ - 2026-12-01 21:35:36 +0000 [32230c0](../../commit/32230c021382ca649aa3dff9930ed68ed94d9233) simple naming typo
+ - 2026-12-01 21:23:05 +0000 [3ead97e](../../commit/3ead97eb3d30de24d0a34e98288fdac9c4e469f6) at least try to make timer signal atomic in some way
+ - 2026-12-01 21:16:28 +0000 [03928a3](../../commit/03928a3b600d24a56761a43f58d2876fb09a080a) detect time overflow - only on 32bit processor
+ - 2026-12-01 20:37:37 +0000 [eef84d2](../../commit/eef84d2f368708802d71d5c6965754543012e908) cleanup of useless code
+ - 2026-12-01 20:08:32 +0000 [166d776](../../commit/166d776b681b1c993768b788de5c57e6739e5bfb) band was not counting in the correct size
+ - 2026-12-01 19:49:21 +0000 [e3ee47d](../../commit/e3ee47d9e09b0c0d70460e6a8270a72a199488b7) priority value moved to 8 bit unsigned - which is what it is
+ - 2026-12-01 19:48:34 +0000 [7ffdda0](../../commit/7ffdda08df9b8a9b2b4c09f4bf43b2245a2c9785) handle error message on non 32/64 bit systems
+ - 2026-11-30 22:33:04 +0000 [e075d36](../../commit/e075d367025123d91fa18e2a6447beba1f13c751) misspelled MAP_ANONYMOUS
+ - 2026-11-30 22:32:27 +0000 [5fe58d5](../../commit/5fe58d50da1318dc92103e797a919eb4d602933d) pid to proc was looping incorrectly
+ - 2026-11-20 15:05:30 -0800 [6f9a31c](../../commit/6f9a31cfbe5d36d98ff243970abf253356b07520) handle missing long long on early C versions - not an issue for modern C
+ - 2026-11-20 15:04:51 -0800 [aa17d0f](../../commit/aa17d0f2ddf30f3fc79ac377cbc906a0dd7e6888) more lint thingys
+ - 2026-11-20 15:01:53 -0800 [6feae40](../../commit/6feae40f670c5f0227c19a7887c52560625c8777) init variable to stop incorrect complaints
+ - 2026-11-19 17:10:24 -0800 [af29b6e](../../commit/af29b6e9ded32513c6f00b968c9e119fe176bb28) static const
+ - 2026-11-19 17:10:01 -0800 [9460d77](../../commit/9460d77f5204832c715d3638b4ff8a9684d3dc51) corrected link cc line
+ - 2026-11-19 17:01:56 -0800 [1de18b9](../../commit/1de18b96ac0e3d44ac61dc7a0929d3064fd90e3c) WARNING, INCLUDES, and build lines for CMDS
+ - 2026-11-19 16:59:17 -0800 [f1163fa](../../commit/f1163fab5fa59fa9ff047efe3a0cba7f156665dd) handle unused args, fix const values for entry, add v save away
+ - 2026-11-19 16:58:11 -0800 [6b6aca1](../../commit/6b6aca178e81a0b5ad6992099e9aa42564f13ede) handle unused args
+ - 2026-11-19 16:02:31 -0800 [f693a80](../../commit/f693a800478e1d7452c20a46b6786e44711446c4) := not needed in Makefile
+ - 2026-11-19 14:40:50 -0800 [48e19e0](../../commit/48e19e090cb4895edd13755ae9f3e772d482cbc7) handle SA_RESTART, sigaction() vs signal() on old posix code
+ - 2026-11-19 14:39:51 -0800 [66f0d0c](../../commit/66f0d0c889226bb949f5690cab64b1cbbc499475) handle old style C with an extra {}
+ - 2026-11-19 14:39:00 -0800 [b745c2c](../../commit/b745c2cb6816a010990bbf575f6369b90803cc85) handle CLOCK_REALTIME missing on posix etc
+ - 2026-11-17 09:17:04 -0800 [f6491f8](../../commit/f6491f8bf72c7b35e1944a7f1b7b68b51dd8b886) removed ar create message
+ - 2026-11-17 09:05:41 -0800 [b4a75a9](../../commit/b4a75a97c78fe1b63aee14c104cd585169bde728) cleanup of unused code, reduce looping to test quicker
+ - 2026-11-17 08:57:09 -0800 [055e15c](../../commit/055e15c9f98e641588cfd16279acc68a62ccecd7) fixed time code
+ - 2026-11-16 22:06:40 -0800 [17b106e](../../commit/17b106e38e76cf56ae3784b7bf0b858feaf33184) pedantic compiler edits
+ - 2026-11-16 22:05:44 -0800 [265b146](../../commit/265b1463bc3a1e53cf3d370b8c92e8c241a884a8) moved long long to uint64_t for portability reasons, ditto for uint16_t variables
+ - 2026-11-16 21:27:36 -0800 [45cdc98](../../commit/45cdc989139d8be09726d9ba337992ce5538b54b) testing suspend/resume
+ - 2026-11-16 21:26:12 -0800 [3889fe4](../../commit/3889fe4ea19871db7accb299857c1edf63db4022) lint fix
+ - 2026-11-16 21:25:42 -0800 [161418a](../../commit/161418a11709d5f5df16d4c32bc6448b4abc69e9) simplify and reduce
+ - 2026-11-16 21:25:11 -0800 [c3a66f9](../../commit/c3a66f973afbbfb8784bbc72306900b63045a0dc) k64suspend()/k64resume() rename
+ - 2026-11-16 17:52:31 -0800 [a01d853](../../commit/a01d85391070f639eee03ebe5a8164bb631c4220) better process prototypes, stack size defines, k64stack_sanity_check() moved, better stack size variable names
+ - 2026-11-16 17:49:01 -0800 [076718c](../../commit/076718c0593de275564805ff9cf736a7465bc752) updated process prototype
+ - 2026-11-16 16:44:54 -0800 [fea46d6](../../commit/fea46d605795e3d8eec66e4a0bb3f819ed8000d5) stack guard reworked to long long, k64stack_back_check() added, PROC_MAGIC_NUMBER brought out to full long long
+ - 2026-11-16 15:54:15 -0800 [ca2b992](../../commit/ca2b9929a834b5f3b0a14da8545170dcf0432fac) CHANGELOG
  - 2026-11-16 15:53:49 -0800 [7bf7ae5](../../commit/7bf7ae571c18cfc675cb308221a9673c4e3c513e) big cleanup of schedule loop, P_WAITING vs P_SLEEPING, k64stack_used moved to utils, plus cleaner timer code
  - 2026-11-04 14:59:43 -0800 [4d2546f](../../commit/4d2546f773cea5b44f3125b203bdb0ce4b56e504) many lint fixes
  - 2026-11-04 14:58:35 -0800 [0e64c70](../../commit/0e64c70b10d201c33524bec27c60a721376e1ce4) cppcheck added
