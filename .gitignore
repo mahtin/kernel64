@@ -12,7 +12,6 @@ test9_processes
 # Cloudflare Workers
 website/.wrangler/
 website/node_modules/
-website/package-lock.json
 
 # Prerequisites
 *.d
