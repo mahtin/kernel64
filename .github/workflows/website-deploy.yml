@@ -30,24 +30,13 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
-#         cache: 'npm'
-
-#     - uses: actions/checkout@v5
-
-#     - name: Setup Node.js
-#       uses: actions/setup-node@v4
-#       with:
-#         node-version: 20
-#         cache: 'npm'
-
-#     - name: Install Wrangler
-#       run: npm install -g wrangler
+          node-version: 24
+          cache: 'npm'
 
       - name: Install Dependencies
         run: |
@@ -55,8 +44,11 @@ jobs:
             npm install
 
       - name: Deploy Wrangler
-        uses: cloudflare/wrangler-action@v4
+        uses: cloudflare/wrangler-action@v5
+        env:
+          WRANGLER_LOG: debug
         with:
-          workingDirectory: "website"
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: "website"
+          command: deploy
