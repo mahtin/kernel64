@@ -32,25 +32,19 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v5
 
-      - name: Check package files
-        run: find . -maxdepth 3 -name "*package*.json"
-
-      - name: Check . and website files
-        run: ls -lA . website
-
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: 'npm'
-          cache-dependency-path: '**/website/package-lock.json'
+          cache-dependency-path: 'website/package-lock.json'
 
       - name: Install Dependencies
-#       working-directory: website
-#       run: npm ci
-        run: |
-            cp website/package.json .
-            npm install
+        working-directory: website
+        run: npm ci
+#       run: |
+#           cp website/package.json .
+#           npm install
 
       - name: Deploy Wrangler
         uses: cloudflare/wrangler-action@v4
