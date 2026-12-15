@@ -1,5 +1,7 @@
 # Change Log
 
+ - 2026-12-15 09:54:47 -0800 [9d7fbe7](../../commit/9d7fbe79976a6408a0888fc0b74477b712a108f2) Version 1.0
+ - 2026-12-15 09:41:42 -0800 [ba226e3](../../commit/ba226e36bf2f4c50705054285c981a56e57c4f81) CHANGELOG
  - 2026-12-15 09:37:50 -0800 [c8c5076](../../commit/c8c5076bb4159f5802819b2ebf0ff348e631046d) added a version number to code, add git tags
  - 2026-12-02 20:35:21 +0000 [de895e4](../../commit/de895e43765f3e44e12d13523b168a6ce804205a) static volatile vs volatile static - duh!
  - 2026-12-02 18:11:43 +0000 [681d6d3](../../commit/681d6d33313e8e0013be95e073641ab63daf5b13) added test[6789]* to all workflows
