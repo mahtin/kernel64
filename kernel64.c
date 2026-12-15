@@ -18,6 +18,8 @@
 #include "kernel64util.h"
 #include "kernel64timer.h"
 
+#include "kernel64version.h"
+
 #define	OPTION_START_OF_LIST	0		/* 1 if process should go at begining of process list */
 #define	OPTION_DELETE_ZOMBIE	0		/* 1 if process should be deleted vs being left as zombie in process list */
 
@@ -143,6 +145,10 @@ void k64init(const int debug)
 	debug_flag = debug;
 	init_done_flag = 1;							/* set it now to get init process going */
 
+	if (debug_flag) {
+		fprintf(stderr, "k64init() version=%s \n", KERNEL64_VERSION);
+		fflush(stderr);
+	}
 	/* create idle process first: pid 1 */
 	idle = k64spawn("[idle]", k64idle_process, NULL, 8*1024, NULL);
 	if (!idle) {
