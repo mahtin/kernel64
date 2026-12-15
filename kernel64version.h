@@ -4,4 +4,4 @@
  * plus some 32bit processor families: i386, armv6l/armv7l.
  */
 
-#define	KERNEL64_VERSION	"0.1"		/* edit as needed */
+#define	KERNEL64_VERSION	"1.0"		/* edit as needed */
