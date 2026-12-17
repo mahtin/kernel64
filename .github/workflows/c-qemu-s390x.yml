@@ -39,9 +39,6 @@ jobs:
       - name: make
         run: make -j4 CC="s390x-linux-gnu-gcc" ARCH="s390x"
 
-      - name: file
-        run: file ./test1_idle ./test2_kernel ./test3_nothing ./test4_pause ./test5_delay ./test6_renice ./test7_suspend ./test8_priority ./test9_processes
-
       - name: test1_idle (under QEMU s390x)
         run: |
           qemu-s390x -L /usr/s390x-linux-gnu ./test1_idle
