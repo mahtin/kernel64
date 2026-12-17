@@ -31,8 +31,7 @@ static void do_process(const void *arg)
 
 static void test9_processes(void)
 {
-	int ii, n_times;
-	struct proc64 *p;
+	int ii;
 
 	/* seed them random thingy */
 	srand((unsigned int)time(NULL));
@@ -40,7 +39,8 @@ static void test9_processes(void)
 	k64init(0);
 
 	for (ii=0;ii<500;ii++) {
-		n_times = rand() % 10;
+		const int n_times = rand() % 10;
+		const struct proc64 *p;
 		p = k64spawn("do_process", do_process,  (void *)(intptr_t)n_times, 0, NULL);
 		if (0) {
 			printf("TESTING: p = %p %u \"%s\" %c\n", (void *)p, p->pid, p->name, p->state);

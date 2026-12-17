@@ -32,15 +32,15 @@ static void do_process(const void *arg)
 static void test8_priority(void)
 {
 	const int priority_list[] = {10, 100, 200};
-	int ii, pri;
-	struct proc64 *p;
+	int ii;
 
 	printf("TESTING: k64init() ...\n");
 	fflush(stdout);
 	k64init(0);
 
 	for (ii=0;ii<(int)(sizeof(priority_list)/sizeof(*priority_list));ii++) {
-		pri = priority_list[ii];
+		struct proc64 *p;
+		const int pri = priority_list[ii];
 		printf("TESTING: k64spawn(...) ...\n");
 		fflush(stdout);
 		p = k64spawn("do_process", do_process, 0, 0, NULL);
