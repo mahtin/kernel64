@@ -6,7 +6,13 @@
 #	Windows x86_64
 #
 
-UNAME_M=$(shell uname -m)
+ifeq ($(ARCH),)
+    # local machine architecture
+    UNAME_M=$(shell uname -m)
+else
+    # override the local machine architecture
+    UNAME_M=$(ARCH)
+endif
 
 ifeq ($(OS),Windows_NT)
 UNAME_S=Windows
