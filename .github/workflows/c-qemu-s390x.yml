@@ -1,4 +1,4 @@
-ARCH: Kernel64 on Linux QEMU'ed s390x
+# Kernel64 on Linux QEMU'ed s390x
 
 on:
   push:
