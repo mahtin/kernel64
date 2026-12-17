@@ -34,7 +34,7 @@ jobs:
 
       - name: Install QEMU
         run: |
-          sudo apt-get install -y qemu-user-static
+          sudo apt-get install -y qemu-user # qemu-user-binfmt
 
       - name: make
         run: make -j4 CC="s390x-linux-gnu-gcc"
@@ -44,36 +44,36 @@ jobs:
 
       - name: test1_idle (under QEMU s390x)
         run: |
-          qemu-s390x-static -L /usr/s390x-linux-gnu ./test1_idle
+          qemu-s390x -L /usr/s390x-linux-gnu ./test1_idle
 
       - name: test2_kernel (under QEMU s390x)
         run: |
-          qemu-s390x-static -L /usr/s390x-linux-gnu ./test2_kernel
+          qemu-s390x -L /usr/s390x-linux-gnu ./test2_kernel
 
       - name: test3_nothing (under QEMU s390x)
         run: |
-          qemu-s390x-static -L /usr/s390x-linux-gnu ./test3_nothing
+          qemu-s390x -L /usr/s390x-linux-gnu ./test3_nothing
 
       - name: test4_pause (under QEMU s390x)
         run: |
-          qemu-s390x-static -L /usr/s390x-linux-gnu ./test4_pause
+          qemu-s390x -L /usr/s390x-linux-gnu ./test4_pause
 
       - name: test5_delay (under QEMU s390x)
         run: |
-          qemu-s390x-static -L /usr/s390x-linux-gnu ./test5_delay
+          qemu-s390x -L /usr/s390x-linux-gnu ./test5_delay
 
       - name: test6_renice (under QEMU s390x)
         run: |
-          qemu-s390x-static -L /usr/s390x-linux-gnu ./test6_renice
+          qemu-s390x -L /usr/s390x-linux-gnu ./test6_renice
 
       - name: test7_suspend (under QEMU s390x)
         run: |
-          qemu-s390x-static -L /usr/s390x-linux-gnu ./test7_suspend
+          qemu-s390x -L /usr/s390x-linux-gnu ./test7_suspend
 
       - name: test8_priority (under QEMU s390x)
         run: |
-          qemu-s390x-static -L /usr/s390x-linux-gnu ./test8_priority
+          qemu-s390x -L /usr/s390x-linux-gnu ./test8_priority
 
       - name: test9_processes (under QEMU s390x)
         run: |
-          qemu-s390x-static -L /usr/s390x-linux-gnu ./test9_processes
+          qemu-s390x -L /usr/s390x-linux-gnu ./test9_processes
