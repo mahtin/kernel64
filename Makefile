@@ -33,6 +33,9 @@ endif
 ifeq ($(UNAME_M),riscv32)
 K64_SWITCH_OBJ=k64_switch_to_stack_riscv.o
 endif
+ifeq ($(UNAME_M),s390x)
+    SWITCH_OBJ = k64_switch_to_stack_s390x.o
+endif
 ifeq ($(UNAME_M),x86_64)
 ifeq ($(M32),-m32)
 # cross compile from x86_64 machine to i386 target...

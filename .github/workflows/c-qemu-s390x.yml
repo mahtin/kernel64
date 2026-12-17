@@ -1,0 +1,79 @@
+name: Kernel64 on Linux QEMU'ed s390x
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+    - 'Makefile'
+    - '*.[hc]'
+    - 'k64_switch_to_stack_s390x.S'
+    - '.github/workflows/c-qemu-s390x.yml'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+    - 'Makefile'
+    - '*.[hc]'
+    - 'k64_switch_to_stack_s390x.S'
+    - '.github/workflows/c-qemu-s390x.yml'
+
+jobs:
+  test-on-qemu-s390x:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+#     - name: Set up QEMU
+#       uses: docker/setup-qemu-action@v4
+#       with:
+#         platforms: s390x
+
+      - name: Install s390x cross-compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-s390x-linux-gnu libc6-dev-s390x-cross
+
+      - name: Install QEMU
+        run: |
+          sudo apt-get install -y qemu-user-static
+
+      - name: make
+        run: make -j4 CC="s390x-linux-gnu-gcc"
+
+      - name: file
+        run: file ./test1_idle ./test2_kernel ./test3_nothing ./test4_pause ./test5_delay ./test6_renice ./test7_suspend ./test8_priority ./test9_processes
+
+      - name: test1_idle (under QEMU s390x)
+        run: |
+          qemu-s390x-static -L /usr/s390x-linux-gnu ./test1_idle
+
+      - name: test2_kernel (under QEMU s390x)
+        run: |
+          qemu-s390x-static -L /usr/s390x-linux-gnu ./test2_kernel
+
+      - name: test3_nothing (under QEMU s390x)
+        run: |
+          qemu-s390x-static -L /usr/s390x-linux-gnu ./test3_nothing
+
+      - name: test4_pause (under QEMU s390x)
+        run: |
+          qemu-s390x-static -L /usr/s390x-linux-gnu ./test4_pause
+
+      - name: test5_delay (under QEMU s390x)
+        run: |
+          qemu-s390x-static -L /usr/s390x-linux-gnu ./test5_delay
+
+      - name: test6_renice (under QEMU s390x)
+        run: |
+          qemu-s390x-static -L /usr/s390x-linux-gnu ./test6_renice
+
+      - name: test7_suspend (under QEMU s390x)
+        run: |
+          qemu-s390x-static -L /usr/s390x-linux-gnu ./test7_suspend
+
+      - name: test8_priority (under QEMU s390x)
+        run: |
+          qemu-s390x-static -L /usr/s390x-linux-gnu ./test8_priority
+
+      - name: test9_processes (under QEMU s390x)
+        run: |
+          qemu-s390x-static -L /usr/s390x-linux-gnu ./test9_processes

@@ -26,6 +26,10 @@
 #define	KERNEL64_WORD_BITS	32
 #endif
 
+#if defined(__s390x__)
+#define	KERNEL64_WORD_BITS	64
+#endif
+
 #if defined(__arm__)
 #define	KERNEL64_WORD_BITS	32
 #endif
