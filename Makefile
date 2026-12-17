@@ -40,7 +40,7 @@ ifeq ($(UNAME_M),riscv32)
 K64_SWITCH_OBJ=k64_switch_to_stack_riscv.o
 endif
 ifeq ($(UNAME_M),s390x)
-    SWITCH_OBJ = k64_switch_to_stack_s390x.o
+K64_SWITCH_OBJ=k64_switch_to_stack_s390x.o
 endif
 ifeq ($(UNAME_M),x86_64)
 ifeq ($(M32),-m32)
@@ -64,8 +64,9 @@ else
 EXT=
 endif
 
-# save this for later ...
-# $(error Error: cpu/arch not supported!)
+ifeq ($(K64_SWITCH_OBJ),)
+$(error Error: cpu/arch not supported in Makefile! ARCH=$(ARCH) UNAME_M=$(UNAME_M) UNAME_S=$(UNAME_S) K64_SWITCH_OBJ=$(K64_SWITCH_OBJ))
+endif
 
 # this is mainly because of different gcc versions...
 ifeq ($(UNAME_S),Darwin)
