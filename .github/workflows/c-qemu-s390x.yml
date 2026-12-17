@@ -1,4 +1,4 @@
-name: Kernel64 on Linux QEMU'ed s390x
+ARCH: Kernel64 on Linux QEMU'ed s390x
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
           sudo apt-get install -y qemu-user # qemu-user-binfmt
 
       - name: make
-        run: make -j4 CC="s390x-linux-gnu-gcc"
+        run: make -j4 CC="s390x-linux-gnu-gcc" ARCH="s390x"
 
       - name: file
         run: file ./test1_idle ./test2_kernel ./test3_nothing ./test4_pause ./test5_delay ./test6_renice ./test7_suspend ./test8_priority ./test9_processes
